@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rewire Plan · 排针换线规划</title><link rel="stylesheet" href="style.css"><link rel="icon" href="data:,"></head>
+<body><header><i>↱</i><strong>Rewire Plan</strong><span>排针换线规划</span><div class="spacer"></div><button id="undo">⇄ 反向规划</button><button id="print">打印工单</button><button id="export" class="primary">导出 JSON ↓</button></header>
+<main><div class="grid board"><div class="stack box noprint"><div class="row"><h2>两个版本的接线</h2><span class="spacer"></span><button id="reset">恢复样例</button></div>
+<p class="muted">每行一个信号与孔号。也可选用 XDC、QSF、PCF 静态管脚约束。</p>
+<label>当前接线 <input type="file" id="f1" accept=".csv,.tsv,.pcf,.xdc,.qsf,.txt"></label><textarea rows="6" id="a" aria-label="旧约束" spellcheck="false"></textarea>
+<label>目标接线 <input type="file" id="f2" accept=".csv,.tsv,.pcf,.xdc,.qsf,.txt"></label><textarea rows="6" id="b" aria-label="新约束" spellcheck="false"></textarea>
+<label>禁止移动的孔号 <input id="lock" placeholder="6, 8, P10"></label><button class="primary" id="build">生成逐步工单</button>
+</div><div class="stack"><div class="box stack">
+<div class="kicker">01 / BENCH VIEW</div><h1 id="action">正在准备</h1><div id="error" role="alert"></div>
+<div id="pins"></div><div class="row"><span class="muted">当前状态 · 下方为目标</span><span class="spacer"></span><b id="hand"></b></div>
+<div class="row noprint"><button id="prev">上一步</button><input id="step" type="range" aria-label="回放进度" min="0" value="0"><output id="count"></output><button class="primary" id="next">完成这一步 →</button></div>
+</div>
+<div class="box stack"><div class="row"><h2>操作清单</h2><small id="info"></small></div>
+<div id="steps"></div><small id="skips"></small>
+<p class="warning">只规划离线虚拟排针。须先断电并核对接口、电压、方向与板卡映射。封装引脚名不等于板上孔号，不能直接照搬。</p></div>
+</div></div></main><footer>支持最多 256 路一对一映射。默认保护常用电源与地名称，自定义保留脚需要明确列出。</footer>
+<script src="src/constraints.js"></script>
+<script src="src/plan.js"></script>
+<script src="src/app.js"></script>
+</body></html>

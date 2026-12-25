@@ -1,0 +1,7 @@
+signal,pin
+D0,1
+D1,2
+D2,3
+CLK,4
+READY,5
+GND,6
