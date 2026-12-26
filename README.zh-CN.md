@@ -1,5 +1,7 @@
 # Rewire Plan · 换线工单
 
+下载并解压完整仓库后，用浏览器在本地打开[新版工作区](studio/index.html)。执行第一步换线建议，查看剩余步骤。也可打开[原版界面](index.html)或在本地查看[架构图](studio/architecture.html)。
+
 [English](README.md)　合并 FPGA 约束或修改虚拟排针时，接线表能说明最终去哪，却没有交代先拔哪根。这个工具将两个版本排成一套可以逐步回放、反向检查和打印的操作清单。
 
 ![rewire-plan in the browser](docs/preview.jpg)

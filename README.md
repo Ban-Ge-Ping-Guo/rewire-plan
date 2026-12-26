@@ -1,5 +1,7 @@
 # Rewire Plan
 
+After downloading and extracting the repository, open the [new workspace](studio/index.html) in your browser. Apply the first suggested move and check the remaining steps. The [original interface](index.html) and [architecture diagram](studio/architecture.html) also open locally.
+
 [中文说明](README.zh-CN.md) · Compare two one-to-one signal maps and produce a reversible bench checklist. The interactive board shows which socket becomes free, what is currently parked, and which lead moves next.
 
 ![rewire-plan in the browser](docs/preview.jpg)
